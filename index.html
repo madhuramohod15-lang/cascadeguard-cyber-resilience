@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <title>CascadeGuard | Cyber Resilience Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CascadeGuard home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>cascade<span class="brand-light">guard</span><small>CYBER RESILIENCE PLATFORM</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#threats"><span class="nav-icon">⌁</span> Threat activity <span class="nav-count">6</span></a>
+        <a class="nav-item" href="#attack-map"><span class="nav-icon">◎</span> Attack propagation</a>
+        <a class="nav-item" href="#assets"><span class="nav-icon">▦</span> Asset inventory</a>
+        <a class="nav-item" href="#response"><span class="nav-icon">↗</span> Response center</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="environment"><span class="pulse-dot"></span><div><b>Demo environment</b><small>Sample security telemetry</small></div></div>
+        <div class="profile"><div class="avatar">CG</div><div><b>Security analyst</b><small>Local workspace</small></div><span class="profile-menu">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Security overview</b></div>
+        <div class="top-actions"><span class="system-status"><i></i> ALL SYSTEMS OPERATIONAL</span><button class="icon-button" title="Notifications">♧<em></em></button><div class="top-avatar">CG</div></div>
+      </header>
+
+      <section class="page-content" id="overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> CYBER RESILIENCE / COMMAND CENTER</div><h1>Security overview<span class="title-period">.</span></h1><p class="subheading">See threats. Understand their reach. Stop the cascade.</p></div>
+          <div class="header-buttons"><span class="updated-label">LAST UPDATED <b id="lastUpdated">JUST NOW</b></span><button class="button button-ghost" id="refreshBtn">↻ Refresh</button><button class="button button-primary" id="simulateBtn"><span>＋</span> Run threat simulation</button></div>
+        </div>
+
+        <div class="demo-banner"><span class="banner-icon">ⓘ</span><div><b>Interactive demonstration</b><span>This dashboard uses simulated security events and sample infrastructure. It does not monitor or protect real devices.</span></div><button id="dismissBanner" aria-label="Dismiss">×</button></div>
+
+        <div class="section-heading"><div><h2>Risk snapshot</h2><p>Current security posture across your demo environment</p></div><span class="period-pill"><span class="pulse-dot"></span> LIVE DEMO DATA</span></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top"><span>Overall risk score</span><span class="metric-symbol risk-symbol">⌁</span></div><div class="metric-value"><strong id="riskScore">72</strong><small>/ 100</small><span class="risk-tag" id="riskTag">HIGH RISK</span></div><div class="metric-foot"><span class="trend-down">↑ 8 pts</span> vs. previous scan</div><div class="meter"><i id="riskMeter" style="width:72%"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Active threats</span><span class="metric-symbol threat-symbol">⌖</span></div><div class="metric-value"><strong id="activeThreats">06</strong><small>events</small></div><div class="metric-foot"><span class="status-dot red"></span> 2 require immediate review</div><div class="mini-bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:65%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:88%"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Assets at risk</span><span class="metric-symbol asset-symbol">▦</span></div><div class="metric-value"><strong id="assetsAtRisk">04</strong><small>/ 16 assets</small></div><div class="metric-foot"><span class="status-dot amber"></span> 1 critical asset exposed</div><div class="asset-stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Potential blast radius</span><span class="metric-symbol radius-symbol">◎</span></div><div class="metric-value"><strong id="blastRadius">07</strong><small>connected assets</small></div><div class="metric-foot"><span class="trend-good">↓ 2 contained</span> since last response</div><div class="radius-visual"><span></span><span></span><span></span><b>7</b></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel attack-panel" id="attack-map">
+            <div class="panel-header"><div><div class="eyebrow">PROPAGATION INTELLIGENCE</div><h2>Attack propagation map</h2><p>Illustrative paths from an initial compromise to connected assets</p></div><button class="text-button" id="focusMap">Explore map ↗</button></div>
+            <div class="map-legend"><span><i class="legend-dot compromised"></i> Compromised</span><span><i class="legend-dot exposed"></i> At risk</span><span><i class="legend-dot safe"></i> Monitored</span><span><i class="legend-line"></i> Dependency path</span></div>
+            <div class="network-map" id="networkMap">
+              <svg class="connections" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M105 145 L260 75 L425 75 L590 145"/><path d="M105 145 L260 220 L425 220 L590 145"/><path d="M260 75 L425 220"/><path d="M260 220 L425 75"/>
+              </svg>
+              <div class="node node-compromised" style="left:7%;top:42%"><span class="node-pulse"></span><b>WS-014</b><small>Employee PC</small><em>COMPROMISED</em></div>
+              <div class="node node-exposed" style="left:29%;top:18%"><b>AUTH-01</b><small>Identity server</small><em>AT RISK</em></div>
+              <div class="node node-exposed" style="left:29%;top:67%"><b>APP-02</b><small>Application server</small><em>AT RISK</em></div>
+              <div class="node node-safe" style="left:53%;top:18%"><b>DB-PRIMARY</b><small>Customer database</small><em>MONITORED</em></div>
+              <div class="node node-safe" style="left:53%;top:67%"><b>FILE-01</b><small>File storage</small><em>MONITORED</em></div>
+              <div class="node node-safe" style="left:78%;top:42%"><b>CLOUD-01</b><small>Cloud gateway</small><em>MONITORED</em></div>
+            </div>
+            <div class="map-insight"><span class="insight-icon">✳</span><div><b>Propagation insight</b><p>WS-014 has a simulated trust path to AUTH-01 and APP-02. Review privileged access and isolate the endpoint in this scenario.</p></div><span class="confidence">DEMO ANALYSIS</span></div>
+          </section>
+
+          <section class="panel exposure-panel">
+            <div class="panel-header"><div><div class="eyebrow">RISK DISTRIBUTION</div><h2>Exposure by severity</h2><p>Sample findings grouped by priority</p></div><button class="more-button" aria-label="More options">···</button></div>
+            <div class="donut-wrap"><div class="donut"><div class="donut-center"><b id="findingTotal">18</b><small>FINDINGS</small></div></div></div>
+            <div class="severity-list">
+              <div><span><i class="severity-dot critical"></i> Critical</span><b id="criticalCount">02</b><div class="severity-track"><i style="width:24%"></i></div></div>
+              <div><span><i class="severity-dot high"></i> High</span><b id="highCount">06</b><div class="severity-track"><i style="width:68%"></i></div></div>
+              <div><span><i class="severity-dot medium"></i> Medium</span><b>07</b><div class="severity-track"><i style="width:78%"></i></div></div>
+              <div><span><i class="severity-dot low"></i> Low</span><b>03</b><div class="severity-track"><i style="width:34%"></i></div></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel events-panel" id="threats">
+          <div class="panel-header events-heading"><div><div class="eyebrow">SECURITY TELEMETRY</div><h2>Recent threat activity</h2><p>Review simulated detections and their potential impact</p></div><div class="event-tools"><div class="search-box"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search events..." /></div><select id="severityFilter" aria-label="Filter by severity"><option value="all">All severities</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option></select></div></div>
+          <div class="table-wrap"><table><thead><tr><th>EVENT</th><th>SEVERITY</th><th>SOURCE ASSET</th><th>DETECTED</th><th>STATUS</th><th></th></tr></thead><tbody id="eventRows"></tbody></table></div>
+          <div class="table-footer"><span id="eventCountLabel">Showing 6 of 6 events</span><button class="text-button" id="showAllBtn">View event log →</button></div>
+        </section>
+
+        <div class="bottom-grid">
+          <section class="panel response-panel" id="response"><div class="panel-header"><div><div class="eyebrow">RECOMMENDED ACTIONS</div><h2>Response center</h2><p>Suggested next steps based on the demo scenario</p></div><span class="action-count">3 ACTIONS</span></div>
+            <div class="action-item"><span class="action-number">01</span><div><b>Isolate endpoint WS-014</b><p>Limit network access while the device is investigated.</p><span class="action-meta critical-text">HIGH PRIORITY · CONTAINMENT</span></div><button class="button button-small" data-action="isolate">Simulate</button></div>
+            <div class="action-item"><span class="action-number">02</span><div><b>Revoke exposed session tokens</b><p>Invalidate potentially compromised sessions for the affected identity.</p><span class="action-meta">HIGH PRIORITY · IDENTITY</span></div><button class="button button-small" data-action="revoke">Simulate</button></div>
+            <div class="action-item"><span class="action-number">03</span><div><b>Review database access policy</b><p>Verify that APP-02 has only the permissions it needs.</p><span class="action-meta">MEDIUM PRIORITY · HARDENING</span></div><button class="button button-small" data-action="review">Simulate</button></div>
+          </section>
+          <section class="panel resilience-panel"><div class="eyebrow">RESILIENCE SCORE</div><h2>Room to strengthen.</h2><p>Your demo environment has opportunities to reduce lateral movement and limit the impact of a compromised endpoint.</p><div class="resilience-score"><b>68</b><span>/ 100</span><div class="score-label">DEVELOPING</div></div><div class="resilience-progress"><i></i></div><div class="resilience-foot"><span>Access controls</span><b>Needs review</b></div><div class="resilience-foot"><span>Network segmentation</span><b>In progress</b></div><div class="resilience-foot"><span>Incident readiness</span><b>Good</b></div></section>
+        </div>
+        <footer><span>CASCADEGUARD <i>·</i> CYBER RESILIENCE PLATFORM</span><span>Prototype v1.0 <i>·</i> Sample data only</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="eyebrow">SIMULATION ENGINE</div><h2 id="modalTitle">Threat simulation started</h2><p id="modalText">A sample event has been added to the dashboard.</p><div class="modal-note">This is a local UI simulation. No real network traffic is scanned and no device is modified.</div><button class="button button-primary" id="modalOk">Got it</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
